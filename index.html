@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galle Light Villa | Luxury Coastal Retreat Sri Lanka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sand: #F9F7F2;
+            --ocean: #1A3D4F;
+            --deep-ocean: #0D2633;
+            --coral: #E8816F;
+            --gold: #C5A059;
+            --white: #FFFFFF;
+            --text: #4A4A4A;
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            background: var(--sand);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; color: var(--ocean); }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 1.2rem 5%;
+            background: var(--ocean);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--coral); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content h1 { font-size: clamp(3rem, 8vw, 5.5rem); color: white; letter-spacing: 10px; margin-bottom: 1rem; }
+        .hero-content p { font-size: clamp(0.9rem, 2vw, 1.2rem); letter-spacing: 5px; margin-bottom: 2.5rem; color: #eee; }
+
+        .cta-button {
+            padding: 1.2rem 2.8rem;
+            background: var(--coral);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: var(--ocean);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .section-padding { padding: 8rem 8%; }
+        
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .about-text h2 { font-size: 3.5rem; margin-bottom: 2rem; line-height: 1.1; }
+        .about-text p { margin-bottom: 1.5rem; font-size: 1.05rem; }
+        .about-img-frame {
+            position: relative;
+            padding: 20px;
+        }
+        .about-img-frame img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 5px;
+            box-shadow: 30px 30px 0 var(--gold);
+        }
+
+        /* --- PACKAGES --- */
+        .bg-white { background: white; }
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-header h2 { font-size: 3.5rem; }
+        .section-header span { text-transform: uppercase; letter-spacing: 4px; font-size: 0.8rem; color: var(--gold); font-weight: 600; }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .package-card {
+            background: var(--sand);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .package-card:hover { transform: translateY(-10px); background: white; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        
+        .package-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .package-tag {
+            position: absolute; top: 15px; left: 15px; background: var(--ocean); color: white;
+            padding: 5px 15px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        .package-body { padding: 2.2rem; }
+        .package-body h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .package-price { font-size: 1.5rem; color: var(--coral); font-family: 'Montserrat'; font-weight: 400; margin-bottom: 1.5rem; }
+        .package-price small { font-size: 0.8rem; color: #888; }
+        
+        .package-features { list-style: none; margin-bottom: 2rem; min-height: 120px;}
+        .package-features li { padding: 0.6rem 0; border-bottom: 1px solid #e0e0e0; font-size: 0.85rem; display: flex; align-items: center; }
+        .package-features li::before { content: '◈'; color: var(--gold); margin-right: 10px; font-size: 0.7rem; }
+
+        /* --- GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 250px;
+            gap: 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item { position: relative; overflow: hidden; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item.wide { grid-column: span 2; }
+        .gallery-item.tall { grid-row: span 2; }
+
+        /* --- CONTACT --- */
+        .contact-section { background: var(--ocean); color: white; }
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .contact-section h2 { color: white; font-size: 3.5rem; margin-bottom: 1.5rem; }
+        input, textarea {
+            width: 100%; padding: 1.2rem; margin-bottom: 1.2rem;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            color: white; font-family: inherit;
+        }
+        input:focus, textarea:focus { outline: none; border-color: var(--coral); }
+
+        /* --- ANIMATIONS --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 992px) {
+            .about-container, .contact-container { grid-template-columns: 1fr; gap: 3rem; }
+            .about-img-frame img { height: 400px; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">GALLE LIGHT VILLA</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p>ESTABLISHED 2012</p>
+            <h1>THE ART OF LIVING</h1>
+            <a href="#packages" class="cta-button">View Collections</a>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding reveal">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>A Sanctuary for the Soul</h2>
+                <p>Located within the golden triangle of Sri Lanka's southern coast, Galle Light Villa is more than just a destination. It is a curated experience where colonial architecture meets the untamed beauty of the Indian Ocean.</p>
+                <p>Our villa features artisanal interiors, locally sourced cuisine, and a staff dedicated to the ancient Sri Lankan tradition of radical hospitality.</p>
+                <a href="#gallery" class="cta-button" style="background: var(--ocean); margin-top: 1rem;">Explore the Villa</a>
+            </div>
+            <div class="about-img-frame">
+                <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1000&q=80" alt="Villa Interior">
+            </div>
+        </div>
+    </section>
+
+    <section id="packages" class="section-padding bg-white reveal">
+        <div class="section-header">
+            <span>Our Collections</span>
+            <h2>Choose Your Experience</h2>
+        </div>
+        <div class="packages-grid">
+            <div class="package-card">
+                <div class="package-img" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80');">
+                    <div class="package-tag">Most Popular</div>
+                </div>
+                <div class="package-body">
+                    <h3>Coastal Escape</h3>
+                    <div class="package-price">Rs. 55,000 <small>/ night</small></div>
+                    <ul class="package-features">
+                        <li>Ocean View Suite</li>
+                        <li>Daily Artisan Breakfast</li>
+                        <li>Private Beach Access</li>
+                    </ul>
+                    <a href="#contact" class="cta-button" style="width: 100%; text-align: center;">Book Now</a>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-img" style="background-image: url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="package-body">
+                    <h3>Heritage Journey</h3>
+                    <div class="package-price">Rs. 85,000 <small>/ night</small></div>
+                    <ul class="package-features">
+                        <li>Premium Balcony Suite</li>
+                        <li>Full Board Dining</li>
+                        <li>Guided Galle Fort Tour</li>
+                    </ul>
+                    <a href="#contact" class="cta-button" style="width: 100%; text-align: center;">Book Now</a>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-img" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80');">
+                    <div class="package-tag">Value</div>
+                </div>
+                <div class="package-body">
+                    <h3>Wellness Retreat</h3>
+                    <div class="package-price">Rs. 45,000 <small>/ night</small></div>
+                    <ul class="package-features">
+                        <li>Garden View Room</li>
+                        <li>Morning Yoga Sessions</li>
+                        <li>Ayurvedic Tea Service</li>
+                    </ul>
+                    <a href="#contact" class="cta-button" style="width: 100%; text-align: center;">Book Now</a>
+                </div>
+            </div>
+
+            <div class="package-card">
+                <div class="package-img" style="background-image: url('https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=600&q=80');">
+                    <div class="package-tag">Exclusive</div>
+                </div>
+                <div class="package-body">
+                    <h3>Royal Sanctuary</h3>
+                    <div class="package-price">Rs. 120,000 <small>/ night</small></div>
+                    <ul class="package-features">
+                        <li>Private Villa Wing</li>
+                        <li>Personal Chef & Butler</li>
+                        <li>Airport Limousine Transfer</li>
+                    </ul>
+                    <a href="#contact" class="cta-button" style="width: 100%; text-align: center;">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section-padding reveal">
+        <div class="section-header">
+            <span>Visual Journey</span>
+            <h2>The Villa in Frames</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item wide tall"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80" alt="Villa Pool View"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Bedroom"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1561501900-3701fa6a0864?auto=format&fit=crop&w=800&q=80" alt="Sunset Pool"></div>
+            <div class="gallery-item tall"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80" alt="Villa Interior"></div>
+             <div class="gallery-item"><img src="https://images.unsplash.com/photo-1615460549969-36fa19521a4f?auto=format&fit=crop&w=800&q=80" alt="Villa Exterior"></div>
+            <div class="gallery-item wide"><img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1200&q=80" alt="Pool Deck"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1596436889106-be35e843f974?auto=format&fit=crop&w=800&q=80" alt="Spa"></div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding contact-section reveal">
+        <div class="contact-container">
+            <div>
+                <h2>Begin Your Journey</h2>
+                <p>We invite you to reach out for bespoke arrangements or private event inquiries. Our concierge team is ready to curate your perfect stay.</p>
+                <div style="margin-top: 3rem;">
+                    <p style="color: var(--gold); text-transform: uppercase; font-size: 0.7rem; letter-spacing: 2px;">Inquiries</p>
+                    <p style="font-size: 1.2rem;">stay@gallelightvilla.com</p>
+                    <p style="margin-top: 1rem; color: var(--gold); text-transform: uppercase; font-size: 0.7rem; letter-spacing: 2px;">Location</p>
+                    <p style="font-size: 1.2rem;">Light House Street, Galle Fort, Sri Lanka</p>
+                </div>
+            </div>
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <textarea rows="6" placeholder="How can we assist you?" required></textarea>
+                <button type="submit" class="cta-button" style="width: 100%; border: none; cursor: pointer;">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="padding: 4rem 5%; background: var(--deep-ocean); color: white; text-align: center;">
+        <p style="letter-spacing: 3px; font-weight: 600; font-size: 0.9rem;">GALLE LIGHT VILLA</p>
+        <div style="margin: 2rem 0; height: 1px; background: rgba(255,255,255,0.1);"></div>
+        <p style="font-size: 0.75rem; opacity: 0.5;">&copy; 2026 GALLE LIGHT VILLA. ALL RIGHTS RESERVED. DESIGNED FOR LUXURY.</p>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+    </script>
+</body>
+</html>
